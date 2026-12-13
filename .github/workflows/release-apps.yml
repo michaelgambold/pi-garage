@@ -6,6 +6,7 @@ on:
 env:
   FLUTTER_VERSION: 3.44.7
   RUBY_VERSION: 3.4.11
+  JAVA_VERSION: '17'
 
 jobs:
   android:
@@ -24,6 +25,12 @@ jobs:
         with:
           fileName: "android_keystore.keystore"
           encodedString: ${{ secrets.KEYSTORE_FILE }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: ${{ env.JAVA_VERSION }}
 
       - uses: subosito/flutter-action@v2
         with:
