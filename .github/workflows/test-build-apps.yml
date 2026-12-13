@@ -6,7 +6,8 @@ on:
 
 env:
   FLUTTER_VERSION: 3.44.7
-  RUBY_VERSION: 3.2.2
+  JAVA_VERSION: '17'
+  RUBY_VERSION: 3.4.11
   NODE_VERSION: 20.15.x
 
 concurrency:
@@ -30,6 +31,12 @@ jobs:
         with:
           fileName: "android_keystore.keystore"
           encodedString: ${{ secrets.KEYSTORE_FILE }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: ${{ env.JAVA_VERSION }}
 
       - uses: subosito/flutter-action@v2
         with:
@@ -65,6 +72,7 @@ jobs:
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler-cache: true
+          working-directory: ./app/ios
 
       - name: Install gems
         run: bundle install
