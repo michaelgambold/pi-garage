@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { EntityManager } from '@mikro-orm/sqlite';
 import { MikroORM } from '@mikro-orm/core';
+import mikroOrmConfig from '../mikro-orm.config';
 import { Job } from 'bullmq';
 import { DoorsService } from './doors.service';
 import { DoorsStateProcessor } from './doors-state-processor';
@@ -52,7 +53,7 @@ describe('DoorsSequenceProcessor', () => {
         DoorsStateProcessor,
         {
           provide: MikroORM,
-          useValue: MikroORM.init(),
+          useValue: await MikroORM.init(mikroOrmConfig),
         },
         {
           provide: EntityManager,
@@ -80,8 +81,8 @@ describe('DoorsSequenceProcessor', () => {
     doorsGateway = module.get<DoorsGateway>(DoorsGateway);
   });
 
-  afterEach(() => {
-    orm.close();
+  afterEach(async () => {
+    await orm.close();
   });
 
   it('should be defined', () => {

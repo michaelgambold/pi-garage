@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { DoorsSequenceProcessor } from './doors-sequence-processor';
 import { DoorsService } from './doors.service';
 import { Collection, MikroORM } from '@mikro-orm/core';
+import mikroOrmConfig from '../mikro-orm.config';
 import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { ConfigService } from '@nestjs/config';
 import { Job } from 'bullmq';
@@ -62,7 +63,7 @@ describe('DoorsSequenceProcessor', () => {
         ConfigService,
         {
           provide: MikroORM,
-          useValue: MikroORM.init(),
+          useValue: await MikroORM.init(mikroOrmConfig),
         },
         {
           provide: DoorsService,

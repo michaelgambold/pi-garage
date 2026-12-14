@@ -1,4 +1,5 @@
-import { MikroORM, CreateRequestContext } from '@mikro-orm/core';
+import { MikroORM } from '@mikro-orm/core';
+import { CreateRequestContext } from '@mikro-orm/decorators/legacy';
 import { forwardRef, Inject, UseGuards } from '@nestjs/common';
 import {
   OnGatewayConnection,

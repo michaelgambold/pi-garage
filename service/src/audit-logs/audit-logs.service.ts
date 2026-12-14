@@ -16,7 +16,7 @@ export class AuditLogsService {
       detail,
     });
 
-    await this.auditLogRepository.getEntityManager().persistAndFlush(auditLog);
+    await this.auditLogRepository.getEntityManager().persist(auditLog).flush();
 
     return auditLog;
   }

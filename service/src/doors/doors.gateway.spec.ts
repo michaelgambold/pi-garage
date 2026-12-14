@@ -1,4 +1,5 @@
 import { MikroORM } from '@mikro-orm/core';
+import mikroOrmConfig from '../mikro-orm.config';
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthService } from '../auth/auth.service';
@@ -34,7 +35,7 @@ describe('DoorsGateway', () => {
         DoorsGateway,
         {
           provide: MikroORM,
-          useValue: MikroORM.init(),
+          useValue: await MikroORM.init(mikroOrmConfig),
         },
         {
           provide: DoorsService,
@@ -54,8 +55,8 @@ describe('DoorsGateway', () => {
     authService = module.get<AuthService>(AuthService);
   });
 
-  afterEach(() => {
-    orm.close();
+  afterEach(async () => {
+    await orm.close();
   });
 
   it('should be defined', () => {

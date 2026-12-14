@@ -13,7 +13,8 @@ describe('DoorsService', () => {
   let service: DoorsService;
 
   const mockEntityManager = {
-    persistAndFlush: jest.fn(),
+    persist: jest.fn().mockReturnThis(),
+    flush: jest.fn(),
   };
 
   const mockDoorRepository = {

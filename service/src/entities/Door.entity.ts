@@ -1,11 +1,10 @@
+import { Collection, QueryOrder } from '@mikro-orm/core';
 import {
-  Collection,
   Entity,
   OneToMany,
   PrimaryKey,
   Property,
-  QueryOrder,
-} from '@mikro-orm/core';
+} from '@mikro-orm/decorators/legacy';
 import { SequenceObject } from './SequenceObject.entity';
 
 @Entity()
