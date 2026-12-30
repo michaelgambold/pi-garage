@@ -12,7 +12,7 @@ import { HttpClientVersionGuard } from '../client-version/http-client-version.gu
 export class TestController {
   // TODO: should this be under /api? ie. /api/test or /api/test-connection or /api/auth/test or /api/test-authentication?
   @ApiOperation({ summary: 'Test connection with authentication' })
-  @ApiOkResponse({ type: null })
+  @ApiOkResponse()
   @Get()
   async test() {
     return;

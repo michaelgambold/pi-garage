@@ -64,7 +64,10 @@ export class DoorsGateway implements OnGatewayConnection, OnGatewayDisconnect {
         throw new Error('Unauthorized');
       }
     } catch (error) {
-      client.emit('error', error.message);
+      client.emit(
+        'error',
+        error instanceof Error ? error.message : String(error),
+      );
       client.disconnect();
     }
   }
@@ -82,7 +85,7 @@ export class DoorsGateway implements OnGatewayConnection, OnGatewayDisconnect {
       const doors = await this.doorsService.findAll();
       client.emit(doorsListEvent, doors);
     } catch (e) {
-      client.emit('error', e.message);
+      client.emit('error', e instanceof Error ? e.message : String(e));
       client.emit(doorsListEvent, []);
     }
   }

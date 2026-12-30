@@ -9,6 +9,7 @@ import {
   Body,
   Put,
   ConflictException,
+  NotFoundException,
 } from '@nestjs/common';
 import {
   ApiBody,
@@ -133,6 +134,11 @@ export class DoorsController {
     }
 
     const door = await this.doorsService.findOne(id);
+    if (!door) {
+      this.automationHatService.turnOffCommsLight();
+      this.logger.warn(`Door ${id} not found`);
+      throw new NotFoundException(`Door ${id} not found`);
+    }
     this.automationHatService.turnOffCommsLight();
 
     return {
@@ -174,6 +180,11 @@ export class DoorsController {
     }
 
     const door = await this.doorsService.findOne(id);
+    if (!door) {
+      this.automationHatService.turnOffCommsLight();
+      this.logger.warn(`Door ${id} not found`);
+      throw new NotFoundException(`Door ${id} not found`);
+    }
     await door.sequence.init();
 
     this.automationHatService.turnOffCommsLight();
@@ -198,7 +209,7 @@ export class DoorsController {
       },
     },
   })
-  @ApiOkResponse({ type: null })
+  @ApiOkResponse()
   @Put(':id')
   async update(
     @Param('id', ParseIntPipe) id: number,
@@ -213,6 +224,11 @@ export class DoorsController {
     }
 
     const door = await this.doorsService.findOne(id);
+    if (!door) {
+      this.automationHatService.turnOffCommsLight();
+      this.logger.warn(`Door ${id} not found`);
+      throw new NotFoundException(`Door ${id} not found`);
+    }
     door.isEnabled = body.isEnabled;
     door.label = body.label;
     door.closeDuration = body.closeDuration;
@@ -234,7 +250,7 @@ export class DoorsController {
       },
     },
   })
-  @ApiOkResponse({ type: null })
+  @ApiOkResponse()
   @Put(':id/sequence')
   async updateSequence(
     @Param('id', ParseIntPipe) id: number,
@@ -278,6 +294,11 @@ export class DoorsController {
     }
 
     const door = await this.doorsService.findOne(id);
+    if (!door) {
+      this.automationHatService.turnOffCommsLight();
+      this.logger.warn(`Door ${id} not found`);
+      throw new NotFoundException(`Door ${id} not found`);
+    }
     await door.sequence.init();
     const sequence = door.sequence.getItems();
 
@@ -311,7 +332,7 @@ export class DoorsController {
     type: UpdateStateDto,
     examples: { 'Update State': { value: { state: 'open' } } },
   })
-  @ApiOkResponse({ type: null })
+  @ApiOkResponse()
   @Post(':id/state')
   async updateState(
     @Param('id', ParseIntPipe) id: number,
@@ -332,6 +353,11 @@ export class DoorsController {
     }
 
     const door = await this.doorsService.findOne(id);
+    if (!door) {
+      this.automationHatService.turnOffCommsLight();
+      this.logger.warn(`Door ${id} not found`);
+      throw new NotFoundException(`Door ${id} not found`);
+    }
 
     // Handle open door
     if (body.state === 'open') {
@@ -382,7 +408,7 @@ export class DoorsController {
     type: OverrideStateDto,
     examples: { 'Override State': { value: { state: 'open' } } },
   })
-  @ApiOkResponse({ type: null })
+  @ApiOkResponse()
   @Put(':id/state/override')
   async overrideState(
     @Param('id', ParseIntPipe) id: number,
@@ -397,6 +423,11 @@ export class DoorsController {
     }
 
     const door = await this.doorsService.findOne(id);
+    if (!door) {
+      this.automationHatService.turnOffCommsLight();
+      this.logger.warn(`Door ${id} not found`);
+      throw new NotFoundException(`Door ${id} not found`);
+    }
     door.state = body.state;
 
     await this.doorsService.update(door);

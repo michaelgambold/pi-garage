@@ -53,6 +53,10 @@ export class DoorsSequenceProcessor extends WorkerHost {
 
   private async close(data: DoorsSequenceJobData): Promise<void> {
     const door = await this.doorsService.findOne(data.doorId);
+    if (!door) {
+      this.logger.warn(`Door ${data.doorId} not found`);
+      return;
+    }
     await door.sequence.init();
 
     this.logger.log(`Running sequence for door ${data.doorId}`);
@@ -66,6 +70,10 @@ export class DoorsSequenceProcessor extends WorkerHost {
 
   private async open(data: DoorsSequenceJobData): Promise<void> {
     const door = await this.doorsService.findOne(data.doorId);
+    if (!door) {
+      this.logger.warn(`Door ${data.doorId} not found`);
+      return;
+    }
     await door.sequence.init();
 
     this.logger.log(`Running sequence for door ${data.doorId}`);
