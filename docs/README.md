@@ -55,7 +55,7 @@ services:
       - pi-garage
 
   redis:
-    image: redis:7
+    image: redis:8
     networks:
       - pi-garage
 
@@ -72,7 +72,7 @@ The following environment variables can be injected into the Docker container:
 | Env Variable   | Example Values       | Notes                                                                                                                                           |
 | -------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | REDIS_HOST     | `localhost`, `redis` | Hostname/ip address for Redis Host                                                                                                              |
-| REDIS_PORT     | `6739`               | Port for Redis host                                                                                                                             |
+| REDIS_PORT     | `6379`               | Port for Redis host                                                                                                                             |
 | API_KEY        | `abc123`, `Sec3ret`  | Alphanumeric security key that if set will be required for all API requests (except `/health` endpoint).<br />See Security for more information |
 | LED_BRIGHTNESS | `10`, `100`, `240`   | 0 will be off and 255 is maximum brightness.<br />By default maximum (255) brightness is set, but a much lower value can be used (< 50).        |
 |                |                      |                                                                                                                                                 |
