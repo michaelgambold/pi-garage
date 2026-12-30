@@ -23,8 +23,8 @@ describe('HealthController', () => {
   });
 
   it('should return ok message', async () => {
-    const commsOffSpy = jest.spyOn(automationHatService, 'turnOffCommsLight');
-    const commsOnSpy = jest.spyOn(automationHatService, 'turnOnCommsLight');
+    const commsOffSpy = vi.spyOn(automationHatService, 'turnOffCommsLight');
+    const commsOnSpy = vi.spyOn(automationHatService, 'turnOnCommsLight');
 
     const res = await controller.getHealth();
     expect(res).toEqual({ message: 'ok' });

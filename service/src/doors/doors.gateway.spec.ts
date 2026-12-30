@@ -1,4 +1,7 @@
 import { MikroORM } from '@mikro-orm/core';
+import { AuditLog } from '../entities/AuditLog.entity';
+import { Door } from '../entities/Door.entity';
+import { SequenceObject } from '../entities/SequenceObject.entity';
 import mikroOrmConfig from '../mikro-orm.config';
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -16,7 +19,7 @@ describe('DoorsGateway', () => {
   let authService: AuthService;
 
   const mockDoorsService = {
-    findAll: jest.fn().mockResolvedValue([
+    findAll: vi.fn().mockResolvedValue([
       {
         id: 1,
       },
@@ -38,6 +41,8 @@ describe('DoorsGateway', () => {
           useValue: await MikroORM.init({
             ...mikroOrmConfig,
             dbName: ':memory:',
+            entities: [AuditLog, Door, SequenceObject],
+            entitiesTs: [],
           }),
         },
         {
@@ -76,16 +81,16 @@ describe('DoorsGateway', () => {
         },
       };
 
-      const getServerVersionSpy = jest.spyOn(
+      const getServerVersionSpy = vi.spyOn(
         clientVersionService,
         'getServerVersion',
       );
-      const satisfiesSpy = jest.spyOn(clientVersionService, 'satisfies');
+      const satisfiesSpy = vi.spyOn(clientVersionService, 'satisfies');
 
-      const hasApiKeySpy = jest.spyOn(authService, 'hasApiKey');
+      const hasApiKeySpy = vi.spyOn(authService, 'hasApiKey');
       hasApiKeySpy.mockReturnValue(true);
 
-      const validateApiKeySpy = jest.spyOn(authService, 'validateApiKey');
+      const validateApiKeySpy = vi.spyOn(authService, 'validateApiKey');
       validateApiKeySpy.mockReturnValue(true);
 
       gateway.handleConnection(client as any);
@@ -106,18 +111,18 @@ describe('DoorsGateway', () => {
         },
       };
 
-      const getServerVersionSpy = jest.spyOn(
+      const getServerVersionSpy = vi.spyOn(
         clientVersionService,
         'getServerVersion',
       );
       getServerVersionSpy.mockReturnValue('2.0.0');
 
-      const satisfiesSpy = jest.spyOn(clientVersionService, 'satisfies');
+      const satisfiesSpy = vi.spyOn(clientVersionService, 'satisfies');
 
-      const hasApiKeySpy = jest.spyOn(authService, 'hasApiKey');
+      const hasApiKeySpy = vi.spyOn(authService, 'hasApiKey');
       hasApiKeySpy.mockReturnValue(true);
 
-      const validateApiKeySpy = jest.spyOn(authService, 'validateApiKey');
+      const validateApiKeySpy = vi.spyOn(authService, 'validateApiKey');
       validateApiKeySpy.mockReturnValue(true);
 
       gateway.handleConnection(client as any);
@@ -135,22 +140,22 @@ describe('DoorsGateway', () => {
             'x-api-key': 'abc123',
           },
         },
-        emit: jest.fn(),
-        disconnect: jest.fn(),
+        emit: vi.fn(),
+        disconnect: vi.fn(),
       };
 
-      const getServerVersionSpy = jest.spyOn(
+      const getServerVersionSpy = vi.spyOn(
         clientVersionService,
         'getServerVersion',
       );
-      const satisfiesSpy = jest.spyOn(clientVersionService, 'satisfies');
-      const clientEmitSpy = jest.spyOn(client, 'emit');
-      const clientDisconnectSpy = jest.spyOn(client, 'disconnect');
+      const satisfiesSpy = vi.spyOn(clientVersionService, 'satisfies');
+      const clientEmitSpy = vi.spyOn(client, 'emit');
+      const clientDisconnectSpy = vi.spyOn(client, 'disconnect');
 
-      const hasApiKeySpy = jest.spyOn(authService, 'hasApiKey');
+      const hasApiKeySpy = vi.spyOn(authService, 'hasApiKey');
       hasApiKeySpy.mockReturnValue(true);
 
-      const validateApiKeySpy = jest.spyOn(authService, 'validateApiKey');
+      const validateApiKeySpy = vi.spyOn(authService, 'validateApiKey');
       validateApiKeySpy.mockReturnValue(false);
 
       // have to spy on client.emit
@@ -174,14 +179,14 @@ describe('DoorsGateway', () => {
         },
       };
 
-      const getServerVersionSpy = jest.spyOn(
+      const getServerVersionSpy = vi.spyOn(
         clientVersionService,
         'getServerVersion',
       );
-      const satisfiesSpy = jest.spyOn(clientVersionService, 'satisfies');
-      const validateApiKeySpy = jest.spyOn(authService, 'validateApiKey');
+      const satisfiesSpy = vi.spyOn(clientVersionService, 'satisfies');
+      const validateApiKeySpy = vi.spyOn(authService, 'validateApiKey');
 
-      const hasApiKeySpy = jest.spyOn(authService, 'hasApiKey');
+      const hasApiKeySpy = vi.spyOn(authService, 'hasApiKey');
       hasApiKeySpy.mockReturnValue(false);
 
       gateway.handleConnection(client as any);
@@ -200,22 +205,22 @@ describe('DoorsGateway', () => {
             'x-client-version': '1.0.0',
           },
         },
-        emit: jest.fn(),
-        disconnect: jest.fn(),
+        emit: vi.fn(),
+        disconnect: vi.fn(),
       };
 
-      const satisfiesSpy = jest.spyOn(clientVersionService, 'satisfies');
-      const hasApiKeySpy = jest.spyOn(authService, 'hasApiKey');
-      const clientEmitSpy = jest.spyOn(client, 'emit');
-      const clientDisconnectSpy = jest.spyOn(client, 'disconnect');
+      const satisfiesSpy = vi.spyOn(clientVersionService, 'satisfies');
+      const hasApiKeySpy = vi.spyOn(authService, 'hasApiKey');
+      const clientEmitSpy = vi.spyOn(client, 'emit');
+      const clientDisconnectSpy = vi.spyOn(client, 'disconnect');
 
-      const getServerVersionSpy = jest.spyOn(
+      const getServerVersionSpy = vi.spyOn(
         clientVersionService,
         'getServerVersion',
       );
       getServerVersionSpy.mockReturnValue('2.0.0');
 
-      const validateApiKeySpy = jest.spyOn(authService, 'validateApiKey');
+      const validateApiKeySpy = vi.spyOn(authService, 'validateApiKey');
       validateApiKeySpy.mockReturnValue(true);
 
       gateway.handleConnection(client as any);
@@ -245,12 +250,12 @@ describe('DoorsGateway', () => {
 
     beforeEach(() => {
       client = {
-        emit: jest.fn(),
+        emit: vi.fn(),
       };
     });
 
     it('should handle doors list message', async () => {
-      const findAllDoorsSpy = jest.spyOn(doorsService, 'findAll');
+      const findAllDoorsSpy = vi.spyOn(doorsService, 'findAll');
 
       await gateway.handleDoorsList(client);
 

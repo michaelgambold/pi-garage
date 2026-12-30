@@ -1,6 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { EntityManager } from '@mikro-orm/sqlite';
 import { MikroORM } from '@mikro-orm/core';
+import { AuditLog } from '../entities/AuditLog.entity';
+import { Door } from '../entities/Door.entity';
+import { SequenceObject } from '../entities/SequenceObject.entity';
 import mikroOrmConfig from '../mikro-orm.config';
 import { Job } from 'bullmq';
 import { DoorsService } from './doors.service';
@@ -18,14 +21,14 @@ describe('DoorsSequenceProcessor', () => {
 
   beforeEach(async () => {
     const mockEntityManager = {
-      get: jest.fn(),
+      get: vi.fn(),
     };
 
     const mockDoorsService = {
-      findOne: jest.fn().mockResolvedValue({
+      findOne: vi.fn().mockResolvedValue({
         id: 1,
       }),
-      findAll: jest.fn().mockResolvedValue([
+      findAll: vi.fn().mockResolvedValue([
         {
           id: 1,
         },
@@ -39,12 +42,12 @@ describe('DoorsSequenceProcessor', () => {
     };
 
     const mockAuditLogsService = {
-      create: jest.fn(),
+      create: vi.fn(),
     };
 
     const mockDoorsGateway = {
       server: {
-        emit: jest.fn(),
+        emit: vi.fn(),
       },
     };
 
@@ -56,6 +59,8 @@ describe('DoorsSequenceProcessor', () => {
           useValue: await MikroORM.init({
             ...mikroOrmConfig,
             dbName: ':memory:',
+            entities: [AuditLog, Door, SequenceObject],
+            entitiesTs: [],
           }),
         },
         {
@@ -93,9 +98,9 @@ describe('DoorsSequenceProcessor', () => {
   });
 
   it('should process closed job', async () => {
-    const doorsServiceSpy = jest.spyOn(doorsService, 'findOne');
-    const auditLogsServiceSpy = jest.spyOn(auditLogsService, 'create');
-    const gatewayEmitSpy = jest.spyOn(doorsGateway.server, 'emit');
+    const doorsServiceSpy = vi.spyOn(doorsService, 'findOne');
+    const auditLogsServiceSpy = vi.spyOn(auditLogsService, 'create');
+    const gatewayEmitSpy = vi.spyOn(doorsGateway.server, 'emit');
 
     const job = {
       name: DoorStateJobName.CLOSED,
@@ -116,9 +121,9 @@ describe('DoorsSequenceProcessor', () => {
   });
 
   it('should process closing job', async () => {
-    const doorsServiceSpy = jest.spyOn(doorsService, 'findOne');
-    const auditLogsServiceSpy = jest.spyOn(auditLogsService, 'create');
-    const gatewayEmitSpy = jest.spyOn(doorsGateway.server, 'emit');
+    const doorsServiceSpy = vi.spyOn(doorsService, 'findOne');
+    const auditLogsServiceSpy = vi.spyOn(auditLogsService, 'create');
+    const gatewayEmitSpy = vi.spyOn(doorsGateway.server, 'emit');
 
     const job = {
       name: DoorStateJobName.CLOSING,
@@ -139,9 +144,9 @@ describe('DoorsSequenceProcessor', () => {
   });
 
   it('should process open job', async () => {
-    const doorsServiceSpy = jest.spyOn(doorsService, 'findOne');
-    const auditLogsServiceSpy = jest.spyOn(auditLogsService, 'create');
-    const gatewayEmitSpy = jest.spyOn(doorsGateway.server, 'emit');
+    const doorsServiceSpy = vi.spyOn(doorsService, 'findOne');
+    const auditLogsServiceSpy = vi.spyOn(auditLogsService, 'create');
+    const gatewayEmitSpy = vi.spyOn(doorsGateway.server, 'emit');
 
     const job = {
       name: DoorStateJobName.OPEN,
@@ -162,9 +167,9 @@ describe('DoorsSequenceProcessor', () => {
   });
 
   it('should process opening job', async () => {
-    const doorsServiceSpy = jest.spyOn(doorsService, 'findOne');
-    const auditLogsServiceSpy = jest.spyOn(auditLogsService, 'create');
-    const gatewayEmitSpy = jest.spyOn(doorsGateway.server, 'emit');
+    const doorsServiceSpy = vi.spyOn(doorsService, 'findOne');
+    const auditLogsServiceSpy = vi.spyOn(auditLogsService, 'create');
+    const gatewayEmitSpy = vi.spyOn(doorsGateway.server, 'emit');
 
     const job = {
       name: DoorStateJobName.OPENING,
@@ -185,9 +190,9 @@ describe('DoorsSequenceProcessor', () => {
   });
 
   it('should handle invalid job name', async () => {
-    const doorsServiceSpy = jest.spyOn(doorsService, 'findOne');
-    const auditLogsServiceSpy = jest.spyOn(auditLogsService, 'create');
-    const gatewayEmitSpy = jest.spyOn(doorsGateway.server, 'emit');
+    const doorsServiceSpy = vi.spyOn(doorsService, 'findOne');
+    const auditLogsServiceSpy = vi.spyOn(auditLogsService, 'create');
+    const gatewayEmitSpy = vi.spyOn(doorsGateway.server, 'emit');
 
     const job = {
       name: 'unkown-job',

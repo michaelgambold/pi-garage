@@ -22,7 +22,7 @@ describe('WsApiKeyAuthGuard', () => {
   });
 
   it('should return true when no api key in auth service', () => {
-    jest.spyOn(authService, 'hasApiKey').mockImplementation(() => {
+    vi.spyOn(authService, 'hasApiKey').mockImplementation(() => {
       return false;
     });
 
@@ -51,11 +51,11 @@ describe('WsApiKeyAuthGuard', () => {
   });
 
   it('should return true when api key header matches', () => {
-    jest.spyOn(authService, 'hasApiKey').mockImplementation(() => {
+    vi.spyOn(authService, 'hasApiKey').mockImplementation(() => {
       return true;
     });
 
-    jest.spyOn(authService, 'validateApiKey').mockImplementation(() => {
+    vi.spyOn(authService, 'validateApiKey').mockImplementation(() => {
       return true;
     });
 
@@ -84,11 +84,11 @@ describe('WsApiKeyAuthGuard', () => {
   });
 
   it('should throw when api key header mismatches', () => {
-    jest.spyOn(authService, 'hasApiKey').mockImplementation(() => {
+    vi.spyOn(authService, 'hasApiKey').mockImplementation(() => {
       return true;
     });
 
-    jest.spyOn(authService, 'validateApiKey').mockImplementation(() => {
+    vi.spyOn(authService, 'validateApiKey').mockImplementation(() => {
       return false;
     });
 

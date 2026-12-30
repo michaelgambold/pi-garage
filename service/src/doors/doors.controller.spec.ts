@@ -1,4 +1,5 @@
 import { Collection } from '@mikro-orm/core';
+import type { Mocked } from 'vitest';
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -19,35 +20,35 @@ interface MockQueue {
 describe('DoorsController', () => {
   let controller: DoorsController;
 
-  let doorsService: jest.Mocked<DoorsService>;
-  let automationHatService: jest.Mocked<AutomationHatService>;
-  let doorsSequenceRunQueue: jest.Mocked<MockQueue>;
-  let doorsStateUpdateQueue: jest.Mocked<MockQueue>;
-  let doorsLockOutService: jest.Mocked<DoorsLockOutService>;
+  let doorsService: Mocked<DoorsService>;
+  let automationHatService: Mocked<AutomationHatService>;
+  let doorsSequenceRunQueue: Mocked<MockQueue>;
+  let doorsStateUpdateQueue: Mocked<MockQueue>;
+  let doorsLockOutService: Mocked<DoorsLockOutService>;
 
   beforeEach(async () => {
     doorsService = {
-      findAll: jest.fn().mockResolvedValue([]),
-      findOne: jest.fn(),
-      update: jest.fn(),
-    } as unknown as jest.Mocked<DoorsService>;
+      findAll: vi.fn().mockResolvedValue([]),
+      findOne: vi.fn(),
+      update: vi.fn(),
+    } as unknown as Mocked<DoorsService>;
 
     automationHatService = {
-      turnOnCommsLight: jest.fn(),
-      turnOffCommsLight: jest.fn(),
-    } as unknown as jest.Mocked<AutomationHatService>;
+      turnOnCommsLight: vi.fn(),
+      turnOffCommsLight: vi.fn(),
+    } as unknown as Mocked<AutomationHatService>;
 
     doorsLockOutService = {
-      isLockedOut: jest.fn().mockResolvedValue(false),
-    } as unknown as jest.Mocked<DoorsLockOutService>;
+      isLockedOut: vi.fn().mockResolvedValue(false),
+    } as unknown as Mocked<DoorsLockOutService>;
 
     doorsSequenceRunQueue = {
-      add: jest.fn(),
-    } as unknown as jest.Mocked<MockQueue>;
+      add: vi.fn(),
+    } as unknown as Mocked<MockQueue>;
 
     doorsStateUpdateQueue = {
-      add: jest.fn(),
-    } as unknown as jest.Mocked<MockQueue>;
+      add: vi.fn(),
+    } as unknown as Mocked<MockQueue>;
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [ClientVersionModule],
@@ -88,7 +89,7 @@ describe('DoorsController', () => {
   describe('Get All Doors', () => {
     it('should get all doors', async () => {
       // Arrange
-      doorsService.findAll = jest.fn().mockResolvedValue([
+      doorsService.findAll = vi.fn().mockResolvedValue([
         {
           id: 1,
           isEnabled: true,
@@ -155,7 +156,7 @@ describe('DoorsController', () => {
   describe('Get Door', () => {
     it('should get a door', async () => {
       // Arrange
-      doorsService.findOne = jest.fn().mockResolvedValue({
+      doorsService.findOne = vi.fn().mockResolvedValue({
         id: 1,
         label: 'Door 1',
         isEnabled: true,
@@ -202,8 +203,8 @@ describe('DoorsController', () => {
       // Arrange
       const door = {
         sequence: {
-          init: jest.fn().mockResolvedValue(null),
-          getItems: jest.fn().mockReturnValue([
+          init: vi.fn().mockResolvedValue(null),
+          getItems: vi.fn().mockReturnValue([
             {
               action: 'on',
               duration: 1000,
@@ -213,7 +214,7 @@ describe('DoorsController', () => {
           ]),
         },
       } as unknown as Door;
-      doorsService.findOne = jest.fn().mockResolvedValue(door);
+      doorsService.findOne = vi.fn().mockResolvedValue(door);
 
       // Act
       const sequence = await controller.getSequence(1);
@@ -248,7 +249,7 @@ describe('DoorsController', () => {
   describe('Update Door', () => {
     it('should return 200 when given valid update request', async () => {
       // Arrange
-      doorsService.findOne = jest.fn().mockResolvedValue({
+      doorsService.findOne = vi.fn().mockResolvedValue({
         id: 1,
         isEnabled: false,
         label: 'door1',
@@ -308,8 +309,8 @@ describe('DoorsController', () => {
       const door = {
         id,
         sequence: {
-          init: jest.fn(),
-          getItems: jest.fn().mockReturnValue([
+          init: vi.fn(),
+          getItems: vi.fn().mockReturnValue([
             {
               action: 'off',
               duration: 2000,
@@ -317,10 +318,10 @@ describe('DoorsController', () => {
               target: 'relay2',
             },
           ]),
-          set: jest.fn(),
+          set: vi.fn(),
         } as unknown as Collection<SequenceObject>,
       } as Door;
-      doorsService.findOne = jest.fn().mockResolvedValue(door);
+      doorsService.findOne = vi.fn().mockResolvedValue(door);
 
       const dto: SequenceObjectDto[] = [
         {

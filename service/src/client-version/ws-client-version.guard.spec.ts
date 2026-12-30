@@ -21,7 +21,7 @@ describe('WsClientVersionGuard', () => {
   });
 
   it('should allow if no version specified', () => {
-    jest.spyOn(service, 'getServerVersion').mockReturnValue('1.2.3');
+    vi.spyOn(service, 'getServerVersion').mockReturnValue('1.2.3');
 
     const mockContext = {
       switchToWs() {
@@ -46,7 +46,7 @@ describe('WsClientVersionGuard', () => {
   });
 
   it('should allow a valid version', () => {
-    jest.spyOn(service, 'getServerVersion').mockReturnValue('1.2.3');
+    vi.spyOn(service, 'getServerVersion').mockReturnValue('1.2.3');
 
     const mockContext = {
       switchToWs() {
@@ -73,7 +73,7 @@ describe('WsClientVersionGuard', () => {
   });
 
   it('should not allow an invalid version', () => {
-    jest.spyOn(service, 'getServerVersion').mockReturnValue('0.0.0');
+    vi.spyOn(service, 'getServerVersion').mockReturnValue('0.0.0');
 
     const mockContext = {
       switchToWs() {
