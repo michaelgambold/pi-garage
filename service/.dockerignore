@@ -1,9 +1,20 @@
 .dockerignore
-.eslintrc.js
+.DS_Store
+.env
 .gitignore
+.nvmrc
 .prettierrc
+eslint.config.js
+vitest.config.mts
+vitest.config.e2e.mts
+README.md
 
 .git/
 .vscode/
+coverage/
+data/
+dist/
+docs/
 node_modules/
+temp/
 test/
