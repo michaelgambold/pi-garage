@@ -31,13 +31,11 @@ compose file.
 
 > _**Note**: You **MUST** run the container in privillaged mode and as root. This is required to access the Raspberry Pi's GPIO (General Purpose Input/Ouput)._
 
-The simplest way to run/configure the application is by means of a `docker-compose.yml` file. A sample one has been included below.
+The simplest way to run/configure the application is by means of a `compose.yml` file. A sample one has been included below.
 
 > _**Note**: In the below example a data volume has been configured. This **IS** required to persist configuration._
 
 ```yml
-version: "3"
-
 services:
   pi-garage:
     image: michaelgambold/pi-garage
