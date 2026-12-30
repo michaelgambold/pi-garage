@@ -1,8 +1,9 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
+import { setTimeout } from 'timers/promises';
+
 import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { HealthDto } from './dto/health.dto';
-import { setTimeout } from 'timers/promises';
 
 @Controller('health')
 export class HealthController {

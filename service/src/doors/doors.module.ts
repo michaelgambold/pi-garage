@@ -1,19 +1,20 @@
 import { MikroOrmModule } from '@mikro-orm/nestjs';
-import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
+import { Module } from '@nestjs/common';
+
+import { AuditLogsModule } from '../audit-logs/audit-logs.module';
 import { AuthModule } from '../auth/auth.module';
 import { AutomationHatModule } from '../automation-hat/automation-hat.module';
-import { DoorsController } from './doors.controller';
-import { DoorsService } from './doors.service';
-import { Door } from '../entities/Door.entity';
-import { AuditLog } from '../entities/AuditLog.entity';
-import { DoorsGateway } from './doors.gateway';
 import { ClientVersionModule } from '../client-version/client-version.module';
-import { DoorsSequenceProcessor } from './doors-sequence-processor';
-import { DoorQueue } from './types';
-import { DoorsStateProcessor } from './doors-state-processor';
-import { AuditLogsModule } from '../audit-logs/audit-logs.module';
+import { AuditLog } from '../entities/AuditLog.entity';
+import { Door } from '../entities/Door.entity';
+import { DoorsController } from './doors.controller';
+import { DoorsGateway } from './doors.gateway';
+import { DoorsService } from './doors.service';
 import { DoorsLockOutService } from './doors-lock-out.service';
+import { DoorsSequenceProcessor } from './doors-sequence-processor';
+import { DoorsStateProcessor } from './doors-state-processor';
+import { DoorQueue } from './types';
 
 @Module({
   imports: [

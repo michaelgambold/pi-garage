@@ -1,8 +1,9 @@
 import { ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
-import { HttpApiKeyAuthGuard } from './http-api-key-auth.guard';
+
 import { AuthService } from './auth.service';
+import { HttpApiKeyAuthGuard } from './http-api-key-auth.guard';
 
 describe('HttpApiKeyAuthGuard', () => {
   let guard: HttpApiKeyAuthGuard;

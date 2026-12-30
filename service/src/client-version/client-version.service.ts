@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
 import fs from 'node:fs';
-import { valid, satisfies, major } from 'semver';
+
+import { Injectable } from '@nestjs/common';
+import { major, satisfies, valid } from 'semver';
 
 @Injectable()
 export class ClientVersionService {

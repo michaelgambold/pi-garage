@@ -1,6 +1,7 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Redis } from 'ioredis';
+
 import { Logger } from '../logger/logger';
 
 const DOOR_LOCK_KEY_TTL = 60; // in seconds

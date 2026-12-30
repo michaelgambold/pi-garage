@@ -1,5 +1,6 @@
 import { getRepositoryToken } from '@mikro-orm/nestjs';
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { AuditLog } from '../entities/AuditLog.entity';
 import { AuditLogsService } from './audit-logs.service';
 

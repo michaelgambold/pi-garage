@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AutomationHat } from 'automation-hat';
 import { setTimeout } from 'timers/promises';
+
 import { SequenceObject } from '../entities/SequenceObject.entity';
 import { Logger } from '../logger/logger';
 

@@ -9,12 +9,13 @@ import {
   WebSocketServer,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
+
 import { AuthService } from '../auth/auth.service';
 import { WsApiKeyAuthGuard } from '../auth/ws-api-key-auth.guard';
 import { ClientVersionService } from '../client-version/client-version.service';
 import { WsClientVersionGuard } from '../client-version/ws-client-version.guard';
-import { DoorsService } from './doors.service';
 import { Logger } from '../logger/logger';
+import { DoorsService } from './doors.service';
 
 @UseGuards(WsClientVersionGuard, WsApiKeyAuthGuard)
 @WebSocketGateway({ namespace: 'doors', cors: '*' })

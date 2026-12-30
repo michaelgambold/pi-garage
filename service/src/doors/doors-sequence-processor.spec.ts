@@ -1,16 +1,17 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { DoorsSequenceProcessor } from './doors-sequence-processor';
-import { DoorsService } from './doors.service';
 import { Collection, MikroORM } from '@mikro-orm/core';
+import { ConfigService } from '@nestjs/config';
+import { Test, TestingModule } from '@nestjs/testing';
+import { Job } from 'bullmq';
+
+import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { AuditLog } from '../entities/AuditLog.entity';
 import { Door } from '../entities/Door.entity';
 import { SequenceObject } from '../entities/SequenceObject.entity';
 import mikroOrmConfig from '../mikro-orm.config';
-import { AutomationHatService } from '../automation-hat/automation-hat.service';
-import { ConfigService } from '@nestjs/config';
-import { Job } from 'bullmq';
-import { DoorSequenceJobName, DoorsSequenceJobData } from './types';
+import { DoorsService } from './doors.service';
 import { DoorsLockOutService } from './doors-lock-out.service';
+import { DoorsSequenceProcessor } from './doors-sequence-processor';
+import { DoorSequenceJobName, DoorsSequenceJobData } from './types';
 
 describe('DoorsSequenceProcessor', () => {
   let provider: DoorsSequenceProcessor;

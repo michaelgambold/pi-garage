@@ -2,9 +2,10 @@ import { EntityManager } from '@mikro-orm/core';
 import { InjectRepository } from '@mikro-orm/nestjs';
 import { EntityRepository } from '@mikro-orm/sqlite';
 import { forwardRef, Inject, Injectable } from '@nestjs/common';
+
 import { Door } from '../entities/Door.entity';
-import { DoorsGateway } from './doors.gateway';
 import { Logger } from '../logger/logger';
+import { DoorsGateway } from './doors.gateway';
 
 @Injectable()
 export class DoorsService {

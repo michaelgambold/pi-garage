@@ -1,16 +1,17 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { EntityManager } from '@mikro-orm/sqlite';
 import { MikroORM } from '@mikro-orm/core';
+import { EntityManager } from '@mikro-orm/sqlite';
+import { Test, TestingModule } from '@nestjs/testing';
+import { Job } from 'bullmq';
+
+import { AuditLogsService } from '../audit-logs/audit-logs.service';
 import { AuditLog } from '../entities/AuditLog.entity';
 import { Door } from '../entities/Door.entity';
 import { SequenceObject } from '../entities/SequenceObject.entity';
 import mikroOrmConfig from '../mikro-orm.config';
-import { Job } from 'bullmq';
+import { DoorsGateway } from './doors.gateway';
 import { DoorsService } from './doors.service';
 import { DoorsStateProcessor } from './doors-state-processor';
-import { AuditLogsService } from '../audit-logs/audit-logs.service';
-import { DoorStateJobName, DoorsStateJobData } from './types';
-import { DoorsGateway } from './doors.gateway';
+import { DoorsStateJobData, DoorStateJobName } from './types';
 
 describe('DoorsSequenceProcessor', () => {
   let provider: DoorsStateProcessor;

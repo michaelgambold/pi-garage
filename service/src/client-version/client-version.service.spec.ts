@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { ClientVersionService } from './client-version.service';
 
 describe('ClientVersionService', () => {

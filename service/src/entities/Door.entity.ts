@@ -5,6 +5,7 @@ import {
   PrimaryKey,
   Property,
 } from '@mikro-orm/decorators/legacy';
+
 import { SequenceObject } from './SequenceObject.entity';
 
 @Entity()

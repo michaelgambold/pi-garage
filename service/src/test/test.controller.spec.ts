@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { AuthService } from '../auth/auth.service';
 import { ClientVersionModule } from '../client-version/client-version.module';
 import { TestController } from './test.controller';
