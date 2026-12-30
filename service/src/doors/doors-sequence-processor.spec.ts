@@ -10,8 +10,6 @@ import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { ConfigService } from '@nestjs/config';
 import { Job } from 'bullmq';
 import { DoorSequenceJobName, DoorsSequenceJobData } from './types';
-import { SequenceObject } from '../entities/SequenceObject.entity';
-import { Door } from '../entities/Door.entity';
 import { DoorsLockOutService } from './doors-lock-out.service';
 
 describe('DoorsSequenceProcessor', () => {
