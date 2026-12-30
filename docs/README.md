@@ -26,7 +26,7 @@ Click on the image below to see a video demonstration.
 Pi Garage's backend service is packaged as a Docker image [pi-garage](https://hub.docker.com/r/michaelgambold/pi-garage). Most dependencies have
 been included in the Docker Image. However some external dependencies are required and they are listed below.
 
-Since v2.0.0 Redis is a requirement to allow internal asynchronous actions. This is simple to setup and has been included in the below Docker
+Since v2.0.0, Redis is a requirement to allow internal asynchronous actions. This is simple to setup and has been included in the below Docker
 compose file.
 
 > _**Note**: You **MUST** run the container in privillaged mode and as root. This is required to access the Raspberry Pi's GPIO (General Purpose Input/Ouput)._
@@ -55,7 +55,7 @@ services:
       - pi-garage
 
   redis:
-    image: redis:5 # Note: I had to use 5 (not 6 or 7) to get redis to start on Rpi 4 with Raspbian (32 bit) GNU/Linux 10 (buster) & Docker 24.0.7
+    image: redis:7
     networks:
       - pi-garage
 
