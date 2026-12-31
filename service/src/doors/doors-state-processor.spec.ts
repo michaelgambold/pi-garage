@@ -53,7 +53,10 @@ describe('DoorsSequenceProcessor', () => {
         DoorsStateProcessor,
         {
           provide: MikroORM,
-          useValue: await MikroORM.init(mikroOrmConfig),
+          useValue: await MikroORM.init({
+            ...mikroOrmConfig,
+            dbName: ':memory:',
+          }),
         },
         {
           provide: EntityManager,

@@ -58,6 +58,8 @@
     "@nestjs/cli": "^11.0.24",
     "@nestjs/schematics": "^11.1.0",
     "@nestjs/testing": "^11.2.12",
+    "@swc-node/register": "^1.12.1",
+    "@swc/core": "^1.16.32",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.19.5",
@@ -110,7 +112,7 @@
     "testEnvironment": "node"
   },
   "mikro-orm": {
-    "useTsNode": true,
+    "preferTs": true,
     "configPaths": [
       "./src/mikro-orm.config.ts",
       "./dist/mikro-orm.config.js"

@@ -1,3 +1,4 @@
+import type { Rel } from '@mikro-orm/core';
 import {
   Entity,
   ManyToOne,
@@ -32,6 +33,6 @@ export class SequenceObject {
   @Property()
   duration: number;
 
-  @ManyToOne()
-  door!: Door;
+  @ManyToOne(() => Door)
+  door!: Rel<Door>;
 }

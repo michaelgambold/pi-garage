@@ -38,12 +38,10 @@ describe('DoorsService', () => {
         },
       ],
     }),
-    persistAndFlush: jest.fn().mockResolvedValue(null),
   };
 
   const mockAuditLogRepository = {
     create: jest.fn().mockImplementation(() => undefined),
-    persistAndFlush: jest.fn().mockImplementation(() => undefined),
   };
 
   const mockDoorsGateway = {
@@ -53,6 +51,8 @@ describe('DoorsService', () => {
   };
 
   beforeEach(async () => {
+    jest.clearAllMocks();
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         DoorsService,
@@ -100,5 +100,7 @@ describe('DoorsService', () => {
   it('should update a door', async () => {
     const door = await service.findOne(1);
     await service.update(door);
+    expect(mockEntityManager.persist).toHaveBeenCalledWith(door);
+    expect(mockEntityManager.flush).toHaveBeenCalled();
   });
 });
