@@ -1,5 +1,10 @@
 # Upgrading to new Pi Garage versions
 
+## Upgrading to 4.0.0+
+
+- **64-bit Raspberry Pi OS (`linux/arm64`) required:** The backend service now runs on Node 24, which no longer publishes 32-bit ARM (`linux/arm/v7`) Docker images. The `michaelgambold/pi-garage` Docker image is now built for `linux/arm64` only.
+- **Redis 6+ required (`redis:8` recommended):** The backend service upgraded BullMQ to v6, which requires Redis 6.0+. If you are still running `redis:5` from older setup guides, update the Redis image in your `compose.yml` to `redis:8`. Redis is only used for ephemeral job queues and 60-second door lockout keys, so no Redis data migration is required.
+
 ## Upgrading to 3.0.0+
 
 - Deprecated Android 4.4 (Kit Kat).

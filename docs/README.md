@@ -31,6 +31,8 @@ compose file.
 
 > _**Note**: You **MUST** run the container in privillaged mode and as root. This is required to access the Raspberry Pi's GPIO (General Purpose Input/Ouput)._
 
+> _**Note**: The Docker image targets 64-bit ARM (`linux/arm64`) only (64-bit Raspberry Pi OS required) and requires Redis 6+ (`redis:8` recommended)._
+
 The simplest way to run/configure the application is by means of a `compose.yml` file. A sample one has been included below.
 
 > _**Note**: In the below example a data volume has been configured. This **IS** required to persist configuration._
