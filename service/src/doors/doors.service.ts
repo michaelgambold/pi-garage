@@ -91,7 +91,7 @@ export class DoorsService {
   // }
 
   async update(door: Door): Promise<void> {
-    await this.em.persistAndFlush(door);
+    await this.em.persist(door).flush();
 
     // emit all doors inc updated through doors gateway
     const doors = await this.findAll();

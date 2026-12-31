@@ -1,4 +1,10 @@
-import { Entity, ManyToOne, PrimaryKey, Property } from '@mikro-orm/core';
+import type { Rel } from '@mikro-orm/core';
+import {
+  Entity,
+  ManyToOne,
+  PrimaryKey,
+  Property,
+} from '@mikro-orm/decorators/legacy';
 import { Door } from './Door.entity';
 
 export type SequenceObjectAction = 'on' | 'off' | 'low' | 'high';
@@ -18,15 +24,15 @@ export class SequenceObject {
   @Property()
   index: number;
 
-  @Property()
+  @Property({ type: 'text' })
   action: SequenceObjectAction;
 
-  @Property()
+  @Property({ type: 'text' })
   target: SequenceObjectTarget;
 
   @Property()
   duration: number;
 
-  @ManyToOne()
-  door!: Door;
+  @ManyToOne(() => Door, { updateRule: 'cascade' })
+  door!: Rel<Door>;
 }

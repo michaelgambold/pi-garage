@@ -7,7 +7,9 @@ import { DoorsModule } from './doors/doors.module';
 import { HealthModule } from './health/health.module';
 import { AutomationHatModule } from './automation-hat/automation-hat.module';
 import { AuthModule } from './auth/auth.module';
-import { MikroORM, CreateRequestContext } from '@mikro-orm/core';
+import { MikroORM } from '@mikro-orm/core';
+import { CreateRequestContext } from '@mikro-orm/decorators/legacy';
+import mikroOrmConfig from './mikro-orm.config';
 import { DatabaseSeeder } from './seeders/DatabaseSeeder';
 import { Door } from './entities/Door.entity';
 import { TestModule } from './test/test.module';
@@ -19,7 +21,7 @@ import { Logger } from './logger/logger';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    MikroOrmModule.forRoot(),
+    MikroOrmModule.forRoot(mikroOrmConfig),
     BullModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
@@ -53,8 +55,8 @@ export class AppModule {
 
   @CreateRequestContext()
   async onModuleInit(): Promise<void> {
-    await this.orm.getMigrator().up();
-    await this.orm.getSeeder().seed(DatabaseSeeder);
+    await this.orm.migrator.up();
+    await this.orm.seeder.seed(DatabaseSeeder);
 
     // Get all doors and if they are opening or closing set them to open/closed.
     // This must be done as if pi garage is powered off or get's "stuck" at these states

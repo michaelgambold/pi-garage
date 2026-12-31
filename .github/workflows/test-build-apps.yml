@@ -7,8 +7,8 @@ on:
 env:
   FLUTTER_VERSION: 3.44.7
   JAVA_VERSION: '17'
+  NODE_VERSION: 24.23.x
   RUBY_VERSION: 3.4.11
-  NODE_VERSION: 20.15.x
 
 concurrency:
   group: ${{ github.ref }}_test_build_apps

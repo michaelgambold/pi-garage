@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
+import type {
   SequenceObjectAction,
   SequenceObjectTarget,
 } from '../entities/SequenceObject.entity';

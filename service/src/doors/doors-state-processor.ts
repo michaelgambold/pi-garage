@@ -3,7 +3,8 @@ import { Job } from 'bullmq';
 import { DoorQueue, DoorStateJobName, DoorsStateJobData } from './types';
 import { DoorsService } from './doors.service';
 import { Logger } from '../logger/logger';
-import { MikroORM, CreateRequestContext } from '@mikro-orm/core';
+import { MikroORM } from '@mikro-orm/core';
+import { CreateRequestContext } from '@mikro-orm/decorators/legacy';
 import { AuditLogsService } from '../audit-logs/audit-logs.service';
 import { DoorsGateway } from './doors.gateway';
 
