@@ -24,15 +24,15 @@ export class SequenceObject {
   @Property()
   index: number;
 
-  @Property()
+  @Property({ type: 'text' })
   action: SequenceObjectAction;
 
-  @Property()
+  @Property({ type: 'text' })
   target: SequenceObjectTarget;
 
   @Property()
   duration: number;
 
-  @ManyToOne(() => Door)
+  @ManyToOne(() => Door, { updateRule: 'cascade' })
   door!: Rel<Door>;
 }
