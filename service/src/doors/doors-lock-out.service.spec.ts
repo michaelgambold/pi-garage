@@ -13,7 +13,7 @@ describe('DoorsLockService', () => {
 
   beforeAll(async () => {
     try {
-      container = await new GenericContainer('redis')
+      container = await new GenericContainer('redis:8')
         .withExposedPorts(6379)
         .start();
       const redisHost = container.getHost();

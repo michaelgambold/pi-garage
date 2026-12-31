@@ -26,7 +26,7 @@ Click on the image below to see a video demonstration.
 Pi Garage's backend service is packaged as a Docker image [pi-garage](https://hub.docker.com/r/michaelgambold/pi-garage). Most dependencies have
 been included in the Docker Image. However some external dependencies are required and they are listed below.
 
-Since v2.0.0 Redis is a requirement to allow internal asynchronous actions. This is simple to setup and has been included in the below Docker
+Since v2.0.0, Redis is a requirement to allow internal asynchronous actions. This is simple to setup and has been included in the below Docker
 compose file.
 
 > _**Note**: You **MUST** run the container in privillaged mode and as root. This is required to access the Raspberry Pi's GPIO (General Purpose Input/Ouput)._
@@ -55,7 +55,7 @@ services:
       - pi-garage
 
   redis:
-    image: redis:5 # Note: I had to use 5 (not 6 or 7) to get redis to start on Rpi 4 with Raspbian (32 bit) GNU/Linux 10 (buster) & Docker 24.0.7
+    image: redis:8
     networks:
       - pi-garage
 
@@ -72,7 +72,7 @@ The following environment variables can be injected into the Docker container:
 | Env Variable   | Example Values       | Notes                                                                                                                                           |
 | -------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | REDIS_HOST     | `localhost`, `redis` | Hostname/ip address for Redis Host                                                                                                              |
-| REDIS_PORT     | `6739`               | Port for Redis host                                                                                                                             |
+| REDIS_PORT     | `6379`               | Port for Redis host                                                                                                                             |
 | API_KEY        | `abc123`, `Sec3ret`  | Alphanumeric security key that if set will be required for all API requests (except `/health` endpoint).<br />See Security for more information |
 | LED_BRIGHTNESS | `10`, `100`, `240`   | 0 will be off and 255 is maximum brightness.<br />By default maximum (255) brightness is set, but a much lower value can be used (< 50).        |
 |                |                      |                                                                                                                                                 |
