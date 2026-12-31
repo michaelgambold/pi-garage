@@ -5,7 +5,6 @@
   "author": "",
   "private": true,
   "license": "MIT",
-  "main": "index.js",
   "scripts": {
     "prebuild": "rimraf dist",
     "build": "nest build",
@@ -77,7 +76,6 @@
     "supertest": "^7.3.2",
     "testcontainers": "^12.2.2",
     "ts-loader": "^9.6.2",
-    "ts-node": "^10.0.0",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^6.0.3",
     "unplugin-swc": "^2.0.0",
