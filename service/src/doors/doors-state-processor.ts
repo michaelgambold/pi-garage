@@ -1,12 +1,13 @@
-import { Processor, WorkerHost } from '@nestjs/bullmq';
-import { Job } from 'bullmq';
-import { DoorQueue, DoorStateJobName, DoorsStateJobData } from './types';
-import { DoorsService } from './doors.service';
-import { Logger } from '../logger/logger';
 import { MikroORM } from '@mikro-orm/core';
 import { CreateRequestContext } from '@mikro-orm/decorators/legacy';
+import { Processor, WorkerHost } from '@nestjs/bullmq';
+import { Job } from 'bullmq';
+
 import { AuditLogsService } from '../audit-logs/audit-logs.service';
+import { Logger } from '../logger/logger';
 import { DoorsGateway } from './doors.gateway';
+import { DoorsService } from './doors.service';
+import { DoorQueue, DoorsStateJobData, DoorStateJobName } from './types';
 
 @Processor(DoorQueue.DOORS_STATE_UPDATE)
 export class DoorsStateProcessor extends WorkerHost {

@@ -1,7 +1,7 @@
+import { EntityManager } from '@mikro-orm/core';
 import { getRepositoryToken } from '@mikro-orm/nestjs';
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
-import { EntityManager } from '@mikro-orm/core';
 
 import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { AuditLog } from '../entities/AuditLog.entity';

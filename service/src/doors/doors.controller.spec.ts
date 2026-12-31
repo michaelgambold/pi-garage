@@ -1,8 +1,9 @@
 import { Collection } from '@mikro-orm/core';
-import type { Mocked } from 'vitest';
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
+import type { Mocked } from 'vitest';
+
 import { AuthService } from '../auth/auth.service';
 import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { ClientVersionModule } from '../client-version/client-version.module';
@@ -10,8 +11,8 @@ import { Door } from '../entities/Door.entity';
 import { SequenceObject } from '../entities/SequenceObject.entity';
 import { DoorsController } from './doors.controller';
 import { DoorsService } from './doors.service';
-import { SequenceObjectDto, GetDoorDto } from './dto';
 import { DoorsLockOutService } from './doors-lock-out.service';
+import { GetDoorDto, SequenceObjectDto } from './dto';
 
 interface MockQueue {
   add(jobName: string, data: unknown, options: unknown): Promise<void>;

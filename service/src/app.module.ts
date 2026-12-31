@@ -1,22 +1,22 @@
-import { MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
-import { MikroOrmModule } from '@mikro-orm/nestjs';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { BullModule } from '@nestjs/bullmq';
-
-import { DoorsModule } from './doors/doors.module';
-import { HealthModule } from './health/health.module';
-import { AutomationHatModule } from './automation-hat/automation-hat.module';
-import { AuthModule } from './auth/auth.module';
 import { MikroORM } from '@mikro-orm/core';
 import { CreateRequestContext } from '@mikro-orm/decorators/legacy';
+import { MikroOrmModule } from '@mikro-orm/nestjs';
+import { BullModule } from '@nestjs/bullmq';
+import { MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+
+import { AuditLogsModule } from './audit-logs/audit-logs.module';
+import { AuthModule } from './auth/auth.module';
+import { AutomationHatModule } from './automation-hat/automation-hat.module';
+import { ClientVersionModule } from './client-version/client-version.module';
+import { DoorsModule } from './doors/doors.module';
+import { Door } from './entities/Door.entity';
+import { HealthModule } from './health/health.module';
+import { Logger } from './logger/logger';
+import { LoggerMiddleware } from './middleware/logger.middleware';
 import mikroOrmConfig from './mikro-orm.config';
 import { DatabaseSeeder } from './seeders/DatabaseSeeder';
-import { Door } from './entities/Door.entity';
 import { TestModule } from './test/test.module';
-import { AuditLogsModule } from './audit-logs/audit-logs.module';
-import { ClientVersionModule } from './client-version/client-version.module';
-import { LoggerMiddleware } from './middleware/logger.middleware';
-import { Logger } from './logger/logger';
 
 @Module({
   imports: [

@@ -1,7 +1,8 @@
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
-import { AutomationHatService } from './automation-hat.service';
+
 import { SequenceObject } from '../entities/SequenceObject.entity';
+import { AutomationHatService } from './automation-hat.service';
 
 describe('AutomationHatService', () => {
   let service: AutomationHatService;

@@ -1,15 +1,16 @@
+import { InjectQueue } from '@nestjs/bullmq';
 import {
-  Controller,
-  Param,
   BadRequestException,
-  ParseIntPipe,
-  UseGuards,
-  Post,
-  Get,
   Body,
-  Put,
   ConflictException,
+  Controller,
+  Get,
   NotFoundException,
+  Param,
+  ParseIntPipe,
+  Post,
+  Put,
+  UseGuards,
 } from '@nestjs/common';
 import {
   ApiBody,
@@ -18,13 +19,16 @@ import {
   ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
-import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
+
 import { HttpApiKeyAuthGuard } from '../auth/http-api-key-auth.guard';
 import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { HttpClientVersionGuard } from '../client-version/http-client-version.guard';
+import { Door } from '../entities/Door.entity';
 import { SequenceObject } from '../entities/SequenceObject.entity';
+import { Logger } from '../logger/logger';
 import { DoorsService } from './doors.service';
+import { DoorsLockOutService } from './doors-lock-out.service';
 import {
   GetDoorDto,
   OverrideStateDto,
@@ -35,13 +39,10 @@ import {
 import {
   DoorQueue,
   DoorSequenceJobName,
-  DoorStateJobName,
   DoorsSequenceJobData,
   DoorsStateJobData,
+  DoorStateJobName,
 } from './types';
-import { Logger } from '../logger/logger';
-import { Door } from '../entities/Door.entity';
-import { DoorsLockOutService } from './doors-lock-out.service';
 
 @ApiSecurity('api-key')
 @ApiTags('Doors')

@@ -1,9 +1,9 @@
 import { LoadStrategy } from '@mikro-orm/core';
-import { SqlHighlighter } from '@mikro-orm/sql-highlighter';
 import { Migrator } from '@mikro-orm/migrations';
-import { defineConfig } from '@mikro-orm/sqlite';
 import { TsMorphMetadataProvider } from '@mikro-orm/reflection';
 import { SeedManager } from '@mikro-orm/seeder';
+import { SqlHighlighter } from '@mikro-orm/sql-highlighter';
+import { defineConfig } from '@mikro-orm/sqlite';
 
 const config = defineConfig({
   dbName: 'data/pi-garage.sqlite3',

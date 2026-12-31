@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { HealthController } from './health.controller';
 

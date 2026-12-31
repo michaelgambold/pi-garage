@@ -1,6 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 import { GenericContainer, StartedTestContainer } from 'testcontainers';
+
 import { DoorsLockOutService } from './doors-lock-out.service';
 
 describe('DoorsLockService', () => {

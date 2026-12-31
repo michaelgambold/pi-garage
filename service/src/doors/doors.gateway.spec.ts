@@ -1,15 +1,16 @@
 import { MikroORM } from '@mikro-orm/core';
+import { ConfigService } from '@nestjs/config';
+import { Test, TestingModule } from '@nestjs/testing';
+import { Socket } from 'socket.io';
+
+import { AuthService } from '../auth/auth.service';
+import { ClientVersionService } from '../client-version/client-version.service';
 import { AuditLog } from '../entities/AuditLog.entity';
 import { Door } from '../entities/Door.entity';
 import { SequenceObject } from '../entities/SequenceObject.entity';
 import mikroOrmConfig from '../mikro-orm.config';
-import { ConfigService } from '@nestjs/config';
-import { Test, TestingModule } from '@nestjs/testing';
-import { AuthService } from '../auth/auth.service';
-import { ClientVersionService } from '../client-version/client-version.service';
 import { DoorsGateway } from './doors.gateway';
 import { DoorsService } from './doors.service';
-import { Socket } from 'socket.io';
 
 describe('DoorsGateway', () => {
   let gateway: DoorsGateway;
