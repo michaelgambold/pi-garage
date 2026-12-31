@@ -13,17 +13,17 @@ describe('DoorsService', () => {
   let service: DoorsService;
 
   const mockEntityManager = {
-    persist: jest.fn().mockReturnThis(),
-    flush: jest.fn(),
+    persist: vi.fn().mockReturnThis(),
+    flush: vi.fn(),
   };
 
   const mockDoorRepository = {
-    findAll: jest
+    findAll: vi
       .fn()
       .mockResolvedValue([
         { id: 1, label: 'door1', isEnabled: true, state: 'closed' },
       ]),
-    findOne: jest.fn().mockResolvedValue({
+    findOne: vi.fn().mockResolvedValue({
       id: 1,
       label: 'door1',
       isEnabled: true,
@@ -41,17 +41,17 @@ describe('DoorsService', () => {
   };
 
   const mockAuditLogRepository = {
-    create: jest.fn().mockImplementation(() => undefined),
+    create: vi.fn().mockImplementation(() => undefined),
   };
 
   const mockDoorsGateway = {
     server: {
-      emit: jest.fn(),
+      emit: vi.fn(),
     },
   };
 
   beforeEach(async () => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [

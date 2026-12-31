@@ -20,7 +20,7 @@ describe('AuthService', () => {
   });
 
   it('should return true if we have an api key defined', () => {
-    jest.spyOn(configService, 'get').mockImplementation(() => {
+    vi.spyOn(configService, 'get').mockImplementation(() => {
       return 'abc123';
     });
 
@@ -28,7 +28,7 @@ describe('AuthService', () => {
   });
 
   it('should return false if we do not have an api key defined', () => {
-    jest.spyOn(configService, 'get').mockImplementation(() => {
+    vi.spyOn(configService, 'get').mockImplementation(() => {
       return undefined;
     });
 
@@ -36,7 +36,7 @@ describe('AuthService', () => {
   });
 
   it('should validate api key', () => {
-    jest.spyOn(configService, 'get').mockImplementation(() => {
+    vi.spyOn(configService, 'get').mockImplementation(() => {
       return 'abc123';
     });
 

@@ -21,7 +21,7 @@ describe('ClientVersionGuard', () => {
   });
 
   it('should pass when no client version given', async () => {
-    jest.spyOn(service, 'getServerVersion').mockReturnValue('1.2.3');
+    vi.spyOn(service, 'getServerVersion').mockReturnValue('1.2.3');
 
     const mockContext = {
       switchToHttp: () => ({
@@ -35,7 +35,7 @@ describe('ClientVersionGuard', () => {
   });
 
   it('should pass when a version is satisfied', async () => {
-    jest.spyOn(service, 'getServerVersion').mockReturnValue('1.2.3');
+    vi.spyOn(service, 'getServerVersion').mockReturnValue('1.2.3');
 
     const mockContext = {
       switchToHttp: () => ({
@@ -51,7 +51,7 @@ describe('ClientVersionGuard', () => {
   });
 
   it('should fail when a version is not satisified', async () => {
-    jest.spyOn(service, 'getServerVersion').mockReturnValue('0.0.0');
+    vi.spyOn(service, 'getServerVersion').mockReturnValue('0.0.0');
 
     const mockContext = {
       switchToHttp: () => ({

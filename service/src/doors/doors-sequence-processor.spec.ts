@@ -2,13 +2,14 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { DoorsSequenceProcessor } from './doors-sequence-processor';
 import { DoorsService } from './doors.service';
 import { Collection, MikroORM } from '@mikro-orm/core';
+import { AuditLog } from '../entities/AuditLog.entity';
+import { Door } from '../entities/Door.entity';
+import { SequenceObject } from '../entities/SequenceObject.entity';
 import mikroOrmConfig from '../mikro-orm.config';
 import { AutomationHatService } from '../automation-hat/automation-hat.service';
 import { ConfigService } from '@nestjs/config';
 import { Job } from 'bullmq';
 import { DoorSequenceJobName, DoorsSequenceJobData } from './types';
-import { SequenceObject } from '../entities/SequenceObject.entity';
-import { Door } from '../entities/Door.entity';
 import { DoorsLockOutService } from './doors-lock-out.service';
 
 describe('DoorsSequenceProcessor', () => {
@@ -19,10 +20,10 @@ describe('DoorsSequenceProcessor', () => {
 
   beforeEach(async () => {
     const mockDoorsService = {
-      findOne: jest.fn().mockImplementation(async (id: number) => {
+      findOne: vi.fn().mockImplementation(async (id: number) => {
         const partialSequence: Partial<Collection<SequenceObject>> = {
-          init: jest.fn().mockResolvedValue(null),
-          getItems: jest.fn().mockImplementation(() => {
+          init: vi.fn().mockResolvedValue(null),
+          getItems: vi.fn().mockImplementation(() => {
             const partialSequence: Partial<SequenceObject>[] = [
               {
                 id: 1,
@@ -49,12 +50,12 @@ describe('DoorsSequenceProcessor', () => {
     };
 
     const mockAutomationHatService = {
-      runSequenceObject: jest.fn().mockResolvedValue(undefined),
+      runSequenceObject: vi.fn().mockResolvedValue(undefined),
     };
 
     const mockDoorsLockOutService = {
-      lockOutDoor: jest.fn(),
-      unlockDoor: jest.fn(),
+      lockOutDoor: vi.fn(),
+      unlockDoor: vi.fn(),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -66,6 +67,8 @@ describe('DoorsSequenceProcessor', () => {
           useValue: await MikroORM.init({
             ...mikroOrmConfig,
             dbName: ':memory:',
+            entities: [AuditLog, Door, SequenceObject],
+            entitiesTs: [],
           }),
         },
         {
@@ -99,8 +102,8 @@ describe('DoorsSequenceProcessor', () => {
   });
 
   it('should process door open job', async () => {
-    const doorsServiceSpy = jest.spyOn(doorsService, 'findOne');
-    const automationHatServiceSpy = jest.spyOn(
+    const doorsServiceSpy = vi.spyOn(doorsService, 'findOne');
+    const automationHatServiceSpy = vi.spyOn(
       automationHatService,
       'runSequenceObject',
     );
@@ -126,8 +129,8 @@ describe('DoorsSequenceProcessor', () => {
   });
 
   it('should process door close job', async () => {
-    const doorsServiceSpy = jest.spyOn(doorsService, 'findOne');
-    const automationHatServiceSpy = jest.spyOn(
+    const doorsServiceSpy = vi.spyOn(doorsService, 'findOne');
+    const automationHatServiceSpy = vi.spyOn(
       automationHatService,
       'runSequenceObject',
     );
@@ -153,8 +156,8 @@ describe('DoorsSequenceProcessor', () => {
   });
 
   it('should ignore jobs it does not know about', async () => {
-    const doorsServiceSpy = jest.spyOn(doorsService, 'findOne');
-    const automationHatServiceSpy = jest.spyOn(
+    const doorsServiceSpy = vi.spyOn(doorsService, 'findOne');
+    const automationHatServiceSpy = vi.spyOn(
       automationHatService,
       'runSequenceObject',
     );

@@ -12,7 +12,7 @@ describe('AuditLogsController', () => {
 
   beforeEach(async () => {
     mockAuditLogService = {
-      findAll: jest.fn().mockResolvedValue([
+      findAll: vi.fn().mockResolvedValue([
         {
           id: 1,
           detail: 'Door 1 Open',
