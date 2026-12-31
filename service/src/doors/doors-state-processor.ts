@@ -29,6 +29,10 @@ export class DoorsStateProcessor extends WorkerHost {
     this.logger.log(`Processing job ${job.name} for door ${job.data.doorId}`);
 
     const door = await this.doorsService.findOne(job.data.doorId);
+    if (!door) {
+      this.logger.warn(`Door ${job.data.doorId} not found`);
+      return;
+    }
 
     switch (job.name) {
       case DoorStateJobName.CLOSED:

@@ -15,8 +15,9 @@ export class AutomationHatService {
     this.#logger.log('Initializing automation hat');
     this.#automationHat = new AutomationHat();
 
-    if (configService.get('LED_BRIGHTNESS')) {
-      const value = parseInt(configService.get('LED_BRIGHTNESS'));
+    const ledBrightness = configService.get<string>('LED_BRIGHTNESS');
+    if (ledBrightness) {
+      const value = parseInt(ledBrightness);
       this.#logger.log(`Setting brightness to ${value}`);
       this.#automationHat.lights.setLedBrightness(value);
     }

@@ -5,8 +5,8 @@ import { ConfigService } from '@nestjs/config';
 export class AuthService {
   constructor(private readonly configService: ConfigService) {}
 
-  private getApiKey(): string {
-    return this.configService.get('API_KEY');
+  private getApiKey(): string | undefined {
+    return this.configService.get<string>('API_KEY');
   }
 
   hasApiKey(): boolean {

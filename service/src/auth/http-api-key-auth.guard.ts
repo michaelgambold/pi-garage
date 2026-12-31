@@ -32,7 +32,7 @@ export class HttpApiKeyAuthGuard implements CanActivate {
     }
 
     // get api key from query parameter and check if it matches key in config
-    const matches = req.url.match(/[\?|&]api_key=([a-zA-Z0-9]*)*&?/);
+    const matches = req.url?.match(/[\?|&]api_key=([a-zA-Z0-9]*)*&?/);
 
     if (matches) {
       return this.authService.validateApiKey(matches[1]);

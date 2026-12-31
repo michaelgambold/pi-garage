@@ -91,6 +91,10 @@ describe('DoorsService', () => {
 
   it('should find one door', async () => {
     const door = await service.findOne(1);
+    expect(door).not.toBeNull();
+    if (!door) {
+      throw new Error('Expected door to be found');
+    }
     expect(door.id).toEqual(1);
     expect(door.isEnabled).toEqual(true);
     expect(door.label).toEqual('door1');
@@ -99,6 +103,10 @@ describe('DoorsService', () => {
 
   it('should update a door', async () => {
     const door = await service.findOne(1);
+    expect(door).not.toBeNull();
+    if (!door) {
+      throw new Error('Expected door to be found');
+    }
     await service.update(door);
     expect(mockEntityManager.persist).toHaveBeenCalledWith(door);
     expect(mockEntityManager.flush).toHaveBeenCalled();

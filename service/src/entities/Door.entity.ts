@@ -1,4 +1,4 @@
-import { Collection, QueryOrder } from '@mikro-orm/core';
+import { Collection, type Opt, QueryOrder } from '@mikro-orm/core';
 import {
   Entity,
   OneToMany,
@@ -16,7 +16,7 @@ export class Door {
   label: string;
 
   @Property({ onUpdate: () => new Date() })
-  updatedAt = new Date();
+  updatedAt: Opt<Date> = new Date();
 
   @Property({ default: true })
   isEnabled: boolean;

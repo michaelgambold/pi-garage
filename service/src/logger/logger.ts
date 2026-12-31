@@ -2,10 +2,12 @@ import { ConsoleLogger, LoggerService } from '@nestjs/common';
 
 export class Logger {
   private readonly logger: LoggerService;
-  private readonly nodeEnv: string;
+  private readonly nodeEnv: string | undefined;
 
   constructor(loggerName?: string) {
-    this.logger = new ConsoleLogger(loggerName);
+    this.logger = loggerName
+      ? new ConsoleLogger(loggerName)
+      : new ConsoleLogger();
     this.nodeEnv = process.env['NODE_ENV'];
   }
 
