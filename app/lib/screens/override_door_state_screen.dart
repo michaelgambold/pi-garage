@@ -63,7 +63,7 @@ class _OverrideDoorStateScreenState extends State<OverrideDoorStateScreen> {
               labelText: 'State',
             ),
             items: items,
-            value: dropdownValue,
+            initialValue: dropdownValue,
             onChanged: handleOnChanged,
           ),
           const Spacer(),

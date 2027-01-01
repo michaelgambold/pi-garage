@@ -2,7 +2,6 @@ name: Test Build Apps
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
 
 env:
   FLUTTER_VERSION: 3.44.7

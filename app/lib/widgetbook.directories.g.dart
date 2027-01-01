@@ -10,125 +10,167 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:pi_garage/widgets/audit_log/audit_log_card.dart' as _i5;
-import 'package:pi_garage/widgets/audit_log/audit_log_list.dart' as _i6;
-import 'package:pi_garage/widgets/config/config_dropdown.dart' as _i7;
-import 'package:pi_garage/widgets/config/config_list.dart' as _i8;
-import 'package:pi_garage/widgets/config/config_list_item.dart' as _i9;
-import 'package:pi_garage/widgets/door/door_list.dart' as _i10;
-import 'package:pi_garage/widgets/door/door_list_item.dart' as _i11;
-import 'package:pi_garage/widgets/floating_add_button.dart' as _i2;
-import 'package:pi_garage/widgets/menu_drawer.dart' as _i3;
-import 'package:pi_garage/widgets/release_notes.dart' as _i4;
-import 'package:pi_garage/widgets/sequence/sequence_list.dart' as _i12;
-import 'package:pi_garage/widgets/sequence/sequence_list_item.dart' as _i13;
-import 'package:widgetbook/widgetbook.dart' as _i1;
+import 'package:pi_garage/widgets/audit_log/audit_log_card.dart'
+    as _pi_garage_widgets_audit_log_audit_log_card;
+import 'package:pi_garage/widgets/audit_log/audit_log_list.dart'
+    as _pi_garage_widgets_audit_log_audit_log_list;
+import 'package:pi_garage/widgets/config/config_dropdown.dart'
+    as _pi_garage_widgets_config_config_dropdown;
+import 'package:pi_garage/widgets/config/config_list.dart'
+    as _pi_garage_widgets_config_config_list;
+import 'package:pi_garage/widgets/config/config_list_item.dart'
+    as _pi_garage_widgets_config_config_list_item;
+import 'package:pi_garage/widgets/door/door_list.dart'
+    as _pi_garage_widgets_door_door_list;
+import 'package:pi_garage/widgets/door/door_list_item.dart'
+    as _pi_garage_widgets_door_door_list_item;
+import 'package:pi_garage/widgets/floating_add_button.dart'
+    as _pi_garage_widgets_floating_add_button;
+import 'package:pi_garage/widgets/menu_drawer.dart'
+    as _pi_garage_widgets_menu_drawer;
+import 'package:pi_garage/widgets/release_notes.dart'
+    as _pi_garage_widgets_release_notes;
+import 'package:pi_garage/widgets/sequence/sequence_list.dart'
+    as _pi_garage_widgets_sequence_sequence_list;
+import 'package:pi_garage/widgets/sequence/sequence_list_item.dart'
+    as _pi_garage_widgets_sequence_sequence_list_item;
+import 'package:widgetbook/widgetbook.dart' as _widgetbook;
 
-final directories = <_i1.WidgetbookNode>[
-  _i1.WidgetbookFolder(
+final directories = <_widgetbook.WidgetbookNode>[
+  _widgetbook.WidgetbookFolder(
     name: 'widgets',
     children: [
-      _i1.WidgetbookLeafComponent(
+      _widgetbook.WidgetbookComponent(
         name: 'FloatingAddButton',
-        useCase: _i1.WidgetbookUseCase(
-          name: 'default',
-          builder: _i2.defaultUseCase,
-        ),
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'default',
+            builder: _pi_garage_widgets_floating_add_button.defaultUseCase,
+          )
+        ],
       ),
-      _i1.WidgetbookLeafComponent(
+      _widgetbook.WidgetbookComponent(
         name: 'MenuDrawer',
-        useCase: _i1.WidgetbookUseCase(
-          name: 'default',
-          builder: _i3.defaultUseCase,
-        ),
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'default',
+            builder: _pi_garage_widgets_menu_drawer.defaultUseCase,
+          )
+        ],
       ),
-      _i1.WidgetbookLeafComponent(
+      _widgetbook.WidgetbookComponent(
         name: 'ReleaseNotes',
-        useCase: _i1.WidgetbookUseCase(
-          name: 'default',
-          builder: _i4.defaultUseCase,
-        ),
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'default',
+            builder: _pi_garage_widgets_release_notes.defaultUseCase,
+          )
+        ],
       ),
-      _i1.WidgetbookFolder(
+      _widgetbook.WidgetbookFolder(
         name: 'audit_log',
         children: [
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'AuditLogCard',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i5.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder:
+                    _pi_garage_widgets_audit_log_audit_log_card.defaultUseCase,
+              )
+            ],
           ),
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'AuditLogList',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i6.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder:
+                    _pi_garage_widgets_audit_log_audit_log_list.defaultUseCase,
+              )
+            ],
           ),
         ],
       ),
-      _i1.WidgetbookFolder(
+      _widgetbook.WidgetbookFolder(
         name: 'config',
         children: [
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'ConfigDropdown',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i7.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder:
+                    _pi_garage_widgets_config_config_dropdown.defaultUseCase,
+              )
+            ],
           ),
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'ConfigList',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i8.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder: _pi_garage_widgets_config_config_list.defaultUseCase,
+              )
+            ],
           ),
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'ConfigListItem',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i9.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder:
+                    _pi_garage_widgets_config_config_list_item.defaultUseCase,
+              )
+            ],
           ),
         ],
       ),
-      _i1.WidgetbookFolder(
+      _widgetbook.WidgetbookFolder(
         name: 'door',
         children: [
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'DoorList',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i10.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder: _pi_garage_widgets_door_door_list.defaultUseCase,
+              )
+            ],
           ),
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'DoorListItem',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i11.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder: _pi_garage_widgets_door_door_list_item.defaultUseCase,
+              )
+            ],
           ),
         ],
       ),
-      _i1.WidgetbookFolder(
+      _widgetbook.WidgetbookFolder(
         name: 'sequence',
         children: [
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'SequenceList',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i12.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder:
+                    _pi_garage_widgets_sequence_sequence_list.defaultUseCase,
+              )
+            ],
           ),
-          _i1.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'SequenceListItem',
-            useCase: _i1.WidgetbookUseCase(
-              name: 'default',
-              builder: _i13.defaultUseCase,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'default',
+                builder: _pi_garage_widgets_sequence_sequence_list_item
+                    .defaultUseCase,
+              )
+            ],
           ),
         ],
       ),

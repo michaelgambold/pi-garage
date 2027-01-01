@@ -1,3 +1,5 @@
+name: pi-garage
+
 services:
   redis:
     image: redis:8
@@ -7,13 +9,13 @@ services:
   service:
     container_name: service
     build:
-      context: ./service
+      context: .
     environment:
       REDIS_HOST: redis
       REDIS_PORT: 6379
     ports:
       - "3000:3000"
     volumes:
-      - ./service/data:/app/data
+      - ./data:/app/data
     depends_on:
       - redis

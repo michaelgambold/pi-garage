@@ -4,6 +4,7 @@
 .gitignore
 .nvmrc
 .prettierrc
+compose.yml
 eslint.config.js
 vitest.config.mts
 vitest.config.e2e.mts
