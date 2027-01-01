@@ -29,5 +29,5 @@ test: ## Run Flutter tests
 	flutter test
 
 widgetbook: ## Build and run Widgetbook in Chrome
-	dart run build_runner build --delete-conflicting-outputs
+	dart run build_runner build
 	flutter run -d chrome -t lib/widgetbook.dart

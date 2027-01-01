@@ -109,7 +109,7 @@ class _ActionDropdown extends StatelessWidget {
     return DropdownButtonFormField(
         decoration: const InputDecoration(labelText: "Action"),
         items: items,
-        value: value,
+        initialValue: value,
         onChanged: handleOnChanged);
   }
 }
@@ -143,7 +143,7 @@ class _TargetDropdown extends StatelessWidget {
     return DropdownButtonFormField(
         decoration: const InputDecoration(labelText: "Target"),
         items: items,
-        value: value,
+        initialValue: value,
         onChanged: handleOnChanged);
   }
 }
