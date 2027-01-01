@@ -17,17 +17,17 @@ jobs:
         working-directory: ./app
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Decode Keystore File
-        uses: timheuer/base64-to-file@v1
+        uses: timheuer/base64-to-file@v2
         id: android_keystore
         with:
           fileName: "android_keystore.keystore"
           encodedString: ${{ secrets.KEYSTORE_FILE }}
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: zulu
           java-version: ${{ env.JAVA_VERSION }}
@@ -56,7 +56,7 @@ jobs:
         working-directory: ./app/android
 
       - name: Decode Service Account Key JSON File
-        uses: timheuer/base64-to-file@v1
+        uses: timheuer/base64-to-file@v2
         id: service_account_json_file
         with:
           fileName: "serviceAccount.json"
@@ -76,7 +76,7 @@ jobs:
         working-directory: ./app
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
         with:
@@ -115,39 +115,24 @@ jobs:
         run: flutter build ipa --release
 
       - name: Decode App Store api key file
-        uses: timheuer/base64-to-file@v1
+        uses: timheuer/base64-to-file@v2
         id: app_store_connect_api_key
         with:
           fileName: "api-key.json"
           encodedString: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
 
-      - name: Update reviewer email address
-        uses: DamianReeves/write-file-action@v1.3
-        with:
-          path: ./ios/fastlane/metadata/review_information/email_address.txt
-          write-mode: overwrite
-          contents: ${{ secrets.REVIEWER_EMAIL_ADDRESS }}
-
-      - name: Update reviewer first name
-        uses: DamianReeves/write-file-action@v1.3
-        with:
-          path: ./ios/fastlane/metadata/review_information/first_name.txt
-          write-mode: overwrite
-          contents: ${{ secrets.REVIEWER_FIRST_NAME }}
-
-      - name: Update reviewer last name
-        uses: DamianReeves/write-file-action@v1.3
-        with:
-          path: ./ios/fastlane/metadata/review_information/last_name.txt
-          write-mode: overwrite
-          contents: ${{ secrets.REVIEWER_LAST_NAME }}
-
-      - name: Update reviewer contact number
-        uses: DamianReeves/write-file-action@v1.3
-        with:
-          path: ./ios/fastlane/metadata/review_information/phone_number.txt
-          write-mode: overwrite
-          contents: ${{ secrets.REVIEWER_PHONE_NUMBER }}
+      - name: Update reviewer contact info
+        working-directory: ./app/ios
+        env:
+          REVIEWER_EMAIL_ADDRESS: ${{ secrets.REVIEWER_EMAIL_ADDRESS }}
+          REVIEWER_FIRST_NAME: ${{ secrets.REVIEWER_FIRST_NAME }}
+          REVIEWER_LAST_NAME: ${{ secrets.REVIEWER_LAST_NAME }}
+          REVIEWER_PHONE_NUMBER: ${{ secrets.REVIEWER_PHONE_NUMBER }}
+        run: |
+          printf '%s' "$REVIEWER_EMAIL_ADDRESS" > fastlane/metadata/review_information/email_address.txt
+          printf '%s' "$REVIEWER_FIRST_NAME" > fastlane/metadata/review_information/first_name.txt
+          printf '%s' "$REVIEWER_LAST_NAME" > fastlane/metadata/review_information/last_name.txt
+          printf '%s' "$REVIEWER_PHONE_NUMBER" > fastlane/metadata/review_information/phone_number.txt
 
       - name: Deploy iOS release
         run: bundle exec fastlane release
@@ -159,28 +144,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Extract Docker Metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: michaelgambold/pi-garage
 
       - name: Login to DockerHub
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./service
           platforms: linux/arm64
