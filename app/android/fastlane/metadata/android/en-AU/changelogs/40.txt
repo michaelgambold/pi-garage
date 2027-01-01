@@ -1,0 +1,3 @@
+Update for compatibility with Pi Garage backend service v4.
+
+Note: Your backend service must also be updated to v4.x (requires 64-bit Raspberry Pi OS and Redis 6+).
